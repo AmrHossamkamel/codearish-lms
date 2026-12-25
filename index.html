@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0C0E12" id="meta-theme-color" />
+  <title>أكاديمية كود عريش | تعلم برمجة الويب عملياً — جامعة العريش</title>
+  <meta name="description" content="منصة تعليمية تفاعلية لتعلّم برمجة الويب عملياً مع محرر كود مباشر، اختبارات، شهادة رسمية، ولوحة إدارة محتوى — كلية الحاسبات والمعلومات، جامعة العريش." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='60' height='60' x='2' y='2' rx='12' fill='%2314171F' stroke='%23F5A623' stroke-width='4'/%3E%3Cpath d='M24 22 14 32l10 10M40 22l10 10-10 10M35 19l-6 26' fill='none' stroke='%23F5A623' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+</head>
+<body class="mode-guest">
+  <a href="#main-content" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
+
+  <!-- ======================================================================
+       SHELL A: PUBLIC LANDING PAGE (Auth-Gated Visitor Experience)
+       ====================================================================== -->
+  <div id="public-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#landing-top" class="brand" aria-label="أكاديمية كود عريش">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name" translate="no">أكاديمية كود عريش</span>
+            <span class="brand-sub">كلية الحاسبات والمعلومات · جامعة العريش</span>
+          </span>
+        </a>
+
+        <nav class="topbar-nav" aria-label="روابط الصفحة التعريفية">
+          <a href="#landing-syllabus" class="topbar-link">المنهج والمسارات</a>
+          <a href="#landing-method" class="topbar-link">منهجية التعلّم</a>
+          <a href="#landing-workbench" class="topbar-link">جرّب المعاينة</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-icon theme-toggle-trigger" aria-label="تبديل المظهر الداكن والفاتح" title="تبديل المظهر">
+            <span class="theme-icon-slot"></span>
+          </button>
+
+          <div class="desktop-only-auth" style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="landing-login-btn" data-open-auth="login">تسجيل الدخول</button>
+            <button type="button" class="btn btn-primary btn-sm" id="landing-signup-btn" data-open-auth="signup">أنشئ حسابك</button>
+          </div>
+
+          <button type="button" class="btn-icon mobile-menu-btn" id="public-mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="public-mobile-drawer" aria-label="قائمة الزائر">
+      <a href="#landing-syllabus" class="mobile-drawer-link" data-close-drawer="public-mobile-drawer">المنهج والمسارات</a>
+      <a href="#landing-method" class="mobile-drawer-link" data-close-drawer="public-mobile-drawer">منهجية التعلّم</a>
+      <a href="#landing-workbench" class="mobile-drawer-link" data-close-drawer="public-mobile-drawer">جرّب المعاينة</a>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-open-auth="login">تسجيل الدخول</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-auth="signup">أنشئ حسابك</button>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- Editorial Hero + Living Interactive Workbench -->
+      <section class="landing-hero" id="landing-top">
+        <div class="container landing-hero-grid">
+          <div>
+            <div class="affiliation-line">
+              <span class="affiliation-rule" aria-hidden="true"></span>
+              <span>كلية الحاسبات والمعلومات · جامعة العريش</span>
+            </div>
+
+            <h1 class="editorial-headline">
+              ابْنِ الويب بيدك<br />سطراً بسطر.
+            </h1>
+
+            <p class="editorial-lead">
+              منصة تطبيقية لتعلّم أساسيات <span class="mono" translate="no">HTML5</span> و <span class="mono" translate="no">CSS3</span> و <span class="mono" translate="no">JavaScript</span> وما بعدها عبر لوحة طالب شخصية، معمل كود حي بوحدة <span class="mono" translate="no">Console</span>، واختبارات تفاعلية محفوظة سحابياً.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-auth="signup">ابدأ مسارك مجاناً</button>
+              <button type="button" class="btn btn-secondary" data-open-auth="login">لديّ حساب بالفعل</button>
+            </div>
+
+            <div class="hero-proof-row">
+              <div class="proof-metric">
+                <span class="proof-value tnum" id="landing-tracks-count">3</span>
+                <span class="proof-label">مسارات دراسية قابلة للتوسّع</span>
+              </div>
+              <div class="proof-metric">
+                <span class="proof-value tnum">12+</span>
+                <span class="proof-label">درساً تطبيقياً بالشرح والكود</span>
+              </div>
+              <div class="proof-metric">
+                <span class="proof-value">حساب سحابي</span>
+                <span class="proof-label">مزامنة فورية عبر Supabase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONE Bold Signature Element: Living Interactive Hero Workbench -->
+          <div class="workbench-card" id="landing-workbench" aria-label="معمل معاينة حي">
+            <div class="workbench-header">
+              <div class="workbench-layers" role="tablist" aria-label="طبقات الويب التفاعلية">
+                <button type="button" class="layer-btn active" role="tab" aria-selected="true" data-hero-layer="html">1. HTML</button>
+                <button type="button" class="layer-btn" role="tab" aria-selected="false" data-hero-layer="css">2. + CSS</button>
+                <button type="button" class="layer-btn" role="tab" aria-selected="false" data-hero-layer="js">3. + JS</button>
+              </div>
+              <span class="workbench-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                معاينة تفاعلية حية
+              </span>
+            </div>
+
+            <pre class="workbench-code" id="hero-workbench-code"></pre>
+
+            <div class="workbench-stage">
+              <div class="stage-label">
+                <span>النتيجة المباشرة على الصفحة</span>
+                <span id="hero-stage-caption">الهيكل الدلالي فقط (HTML)</span>
+              </div>
+              <div class="stage-demo" id="hero-stage-demo">
+                <div class="stage-demo-row">
+                  <div>
+                    <strong id="hero-demo-title" style="display:block; font-size:1rem;">بطاقة طالب — كود عريش</strong>
+                    <span id="hero-demo-sub" style="font-size:0.84rem; color:var(--ink-secondary);">اضغط على تبويبات HTML / CSS / JS بالأعلى لرؤية الفرق</span>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="hero-demo-btn">تسجيل حضور (0)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Syllabus Preview (Locked until Sign Up) -->
+      <section class="landing-section" id="landing-syllabus">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-heading">خريطة المنهج الدراسي</h2>
+              <p class="section-copy">استعرض المسارات المتاحة الآن — أنشئ حسابك المجاني لفتح جميع الدروس ومعمل الكود والاختبارات والبدء من مسارك المختار.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-open-auth="signup">افتح المنهج بالتسجيل</button>
+          </div>
+
+          <div class="syllabus-list" id="landing-syllabus-list">
+            <!-- Populated dynamically from Supabase public.tracks -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step Method -->
+      <section class="landing-section" id="landing-method">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-heading">كيف تتعلّم داخل الأكاديمية؟</h2>
+              <p class="section-copy">دورة تعلّم مركّزة تربط الفهم النظري بالتطبيق العملي والتقييم الفوري.</p>
+            </div>
+          </div>
+
+          <div class="method-grid">
+            <div class="method-step">
+              <span class="method-num">01 / المنهج والفيديو</span>
+              <h3>اختر مسارك وتابع لوحتك</h3>
+              <p>بعد تأكيد حسابك تدخل مباشرة إلى لوحتك الشخصية التي تحدد درسك التالي وتحفظ كل خطوة أنجزتها في قاعدة البيانات.</p>
+            </div>
+            <div class="method-step">
+              <span class="method-num">02 / المعمل المباشر</span>
+              <h3>اكتب الكود واختبره فورياً</h3>
+              <p>انقل أي مثال من الدرس إلى معمل <span class="mono" translate="no">IDE</span> مدمج يضم معاينة للموبايل والكمبيوتر ووحدة <span class="mono" translate="no">Console</span> وحفظاً سحابياً لأكوادك.</p>
+            </div>
+            <div class="method-step">
+              <span class="method-num">03 / التقييم والشهادة</span>
+              <h3>اختبر مستواك واطبع شهادتك</h3>
+              <p>أجب على اختبارات كل مسار بتصحيح فوري وشرح تعليمي، واحصل على شهادة إتمام رسمية باسمك قابلة للطباعة <span class="mono">PDF</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Conversion Band -->
+      <section class="cta-band">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2 class="section-heading">جاهز تبدأ أول درس لك اليوم؟</h2>
+              <p class="section-copy">سجّل كطالب للبدء في مسارك، أو كمشرف لإدارة المسارات وإضافة تصنيفات ودروس جديدة.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" data-open-auth="signup">إنشاء حساب جديد</button>
+              <button type="button" class="btn btn-secondary" data-open-auth="login">تسجيل الدخول</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong translate="no">أكاديمية كود عريش (CodeArish)</strong> · منصة تعليم برمجة الويب التفاعلية</div>
+        <div>كلية الحاسبات والمعلومات — جامعة العريش</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       SHELL B: AUTHENTICATED STUDENT & ADMIN WORKSPACE (Protected!)
+       ====================================================================== -->
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button type="button" class="brand" data-app-nav="dashboard" aria-label="الانتقال إلى لوحتي">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name" translate="no">كود عريش</span>
+            <span class="brand-sub" id="app-role-subtitle">مساحة الطالب</span>
+          </span>
+        </button>
+
+        <nav class="topbar-nav" aria-label="التنقل داخل المنصة">
+          <button type="button" class="topbar-link active" data-app-nav="dashboard">لوحتي</button>
+          <button type="button" class="topbar-link" data-app-nav="lessons">المنهج والدروس</button>
+          <button type="button" class="topbar-link" data-app-nav="playground">معمل الكود</button>
+          <button type="button" class="topbar-link" data-app-nav="quiz">الاختبارات</button>
+          <button type="button" class="topbar-link" data-app-nav="leaderboard">المتصدرون</button>
+          <button type="button" class="topbar-link" data-app-nav="inbox">صندوق الوارد <span class="nav-count-badge hidden" id="nav-inbox-badge">0</span></button>
+          <button type="button" class="topbar-link hidden" id="nav-admin-tab" data-app-nav="admin">إدارة المحتوى</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="progress-ring-pill" title="نسبة إتمامك للمنهج">
+            <svg class="progress-ring-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="progress-ring-bg" cx="12" cy="12" r="9" fill="none" stroke-width="2.5"></circle>
+              <circle class="progress-ring-fg" id="nav-ring-circle" cx="12" cy="12" r="9" fill="none" stroke-width="2.5" stroke-dasharray="56.55" stroke-dashoffset="56.55"></circle>
+            </svg>
+            <span class="tnum" id="nav-progress-text">0%</span>
+          </div>
+
+          <button type="button" class="btn-icon theme-toggle-trigger" aria-label="تبديل المظهر الداكن والفاتح" title="تبديل المظهر">
+            <span class="theme-icon-slot"></span>
+          </button>
+
+          <div class="desktop-only-auth" id="app-account-slot"></div>
+
+          <button type="button" class="btn-icon mobile-menu-btn" id="app-mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="app-mobile-drawer" aria-label="قائمة المنصة للموبايل">
+      <button type="button" class="mobile-drawer-link active" data-app-nav="dashboard">لوحتي</button>
+      <button type="button" class="mobile-drawer-link" data-app-nav="lessons">المنهج والدروس</button>
+      <button type="button" class="mobile-drawer-link" data-app-nav="playground">معمل الكود</button>
+      <button type="button" class="mobile-drawer-link" data-app-nav="quiz">الاختبارات</button>
+      <button type="button" class="mobile-drawer-link" data-app-nav="leaderboard">المتصدرون</button>
+      <button type="button" class="mobile-drawer-link" data-app-nav="inbox">صندوق الوارد <span class="nav-count-badge hidden" id="mobile-inbox-badge">0</span></button>
+      <button type="button" class="mobile-drawer-link hidden" id="mobile-admin-tab" data-app-nav="admin">إدارة المحتوى (Admin)</button>
+      <div id="app-mobile-account-slot" style="margin-top:6px;"></div>
+    </div>
+
+    <main>
+      <!-- ===== View 1: Personal Student Dashboard ===== -->
+      <section id="view-dashboard" class="app-view active">
+        <div class="container">
+          <div class="dashboard-banner">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <span class="tag tag-accent" id="dash-role-badge">حساب طالب</span>
+                <span class="tag" id="dash-university-badge">كلية الحاسبات والمعلومات — جامعة العريش</span>
+              </div>
+              <h1 class="dashboard-greeting" id="dash-greeting-title">أهلاً بك في لوحتك التعليمية</h1>
+              <p class="dashboard-sub" id="dash-next-lesson-summary">اختر درسك التالي وتابع تقدّمك المحفوظ سحابياً.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="dash-continue-btn">متابعة التعلّم</button>
+              <button type="button" class="btn btn-secondary hidden" id="dash-open-admin-btn" data-app-nav="admin">لوحة إدارة المحتوى</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>الدروس المكتملة</span><span id="kpi-icon-lessons"></span></div>
+              <div class="kpi-val tnum" id="kpi-lessons-val">0 / 12</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>التحديات المحلولة</span><span id="kpi-icon-track"></span></div>
+              <div class="kpi-val tnum" id="kpi-challenges-val">0 / 12</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>نقاط الخبرة (XP)</span><span id="kpi-icon-quiz"></span></div>
+              <div class="kpi-val tnum" id="kpi-xp-val" style="color:var(--accent);">0 XP</div>
+              <div class="form-hint" id="kpi-rank-val">مبرمج مبتدئ</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>الأكواد السحابية</span><span id="kpi-icon-snippets"></span></div>
+              <div class="kpi-val tnum" id="kpi-snippets-val">0</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">مساراتك التعليمية</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-app-nav="lessons">عرض المنهج الكامل</button>
+              </div>
+              <div class="dash-track-list" id="dash-tracks-list"></div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">الشهادات والنتائج</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" data-app-nav="quiz">الاختبارات</button>
+                </div>
+                <div id="dash-certs-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">أحدث أكوادك المحفوظة</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" data-app-nav="playground">افتح المعمل</button>
+                </div>
+                <div id="dash-snippets-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 2: Lessons Engine ===== -->
+      <section id="view-lessons" class="app-view">
+        <div class="container">
+          <div class="lessons-toolbar">
+            <div class="track-tabs" id="lesson-track-tabs"></div>
+            <div class="search-wrap">
+              <span class="search-icon" id="lesson-search-icon"></span>
+              <input type="search" id="lesson-search-input" placeholder="ابحث في الدروس…" aria-label="البحث في الدروس" autocomplete="off" />
+              <span class="search-kbd" aria-hidden="true">/</span>
+            </div>
+          </div>
+
+          <div class="lessons-layout">
+            <aside class="lessons-sidebar" aria-label="قائمة دروس المسار">
+              <div class="sidebar-heading">
+                <span id="sidebar-track-name">الدروس</span>
+                <span class="tnum" id="sidebar-track-count">0 / 0</span>
+              </div>
+              <div id="lessons-sidebar-list"></div>
+            </aside>
+
+            <article class="lesson-article" id="lesson-content-area"></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 3: IDE Live Playground ===== -->
+      <section id="view-playground" class="app-view">
+        <div class="container">
+          <div class="ide-toolbar">
+            <div>
+              <h1 class="section-heading">معمل الكود المباشر</h1>
+              <p class="section-copy">اكتب الكود، اختبره على مقاس الكمبيوتر أو الموبايل، وتابع مخرجات الـ Console لحظياً.</p>
+            </div>
+            <div class="ide-controls">
+              <select id="playground-template-select" class="form-input" style="width:auto; min-height:36px; padding:4px 12px;" aria-label="قالب جاهز">
+                <option value="welcome">مثال: بطاقة ترحيب تفاعلية</option>
+                <option value="counter">مثال: عدّاد JavaScript + Console</option>
+                <option value="card">مثال: بطاقة طالب CSS Flexbox</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="pg-run-btn">تشغيل الكود</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="pg-save-btn">حفظ في حسابي</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="pg-export-btn">تحميل .html</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="pg-reset-btn">إعادة ضبط</button>
+            </div>
+          </div>
+
+          <div class="ide-split">
+            <div class="ide-pane">
+              <div class="ide-pane-bar">
+                <div class="ide-tabs">
+                  <button type="button" class="editor-tab active" data-editor-tab="html">index.html</button>
+                  <button type="button" class="editor-tab" data-editor-tab="css">style.css</button>
+                  <button type="button" class="editor-tab" data-editor-tab="js">script.js</button>
+                </div>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--ink-secondary); cursor:pointer;">
+                  <input type="checkbox" id="pg-autorun-checkbox" checked />
+                  تشغيل تلقائي
+                </label>
+              </div>
+              <textarea id="pg-editor-html" class="code-textarea" spellcheck="false" aria-label="محرر كود HTML"></textarea>
+              <textarea id="pg-editor-css" class="code-textarea hidden" spellcheck="false" aria-label="محرر كود CSS"></textarea>
+              <textarea id="pg-editor-js" class="code-textarea hidden" spellcheck="false" aria-label="محرر كود JavaScript"></textarea>
+            </div>
+
+            <div class="ide-pane">
+              <div class="ide-pane-bar">
+                <span style="font-size:0.84rem; font-weight:600; color:var(--ink-secondary);">المعاينة المباشرة</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="pg-viewport-desktop" aria-label="معاينة الكمبيوتر" title="عرض الكمبيوتر">كمبيوتر</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pg-viewport-mobile" aria-label="معاينة الموبايل" title="عرض الموبايل (375px)">موبايل</button>
+                </div>
+              </div>
+              <div class="preview-stage" id="pg-preview-stage">
+                <iframe id="pg-preview-iframe" class="preview-iframe" title="معاينة الكود المباشر" sandbox="allow-scripts allow-modals"></iframe>
+              </div>
+              <div class="ide-console">
+                <div class="ide-console-bar">
+                  <span>Console Output</span>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pg-clear-console-btn" style="min-height:24px; padding:0 8px; font-size:0.74rem;">مسح</button>
+                </div>
+                <div class="ide-console-output" id="pg-console-output" aria-live="polite">
+                  <div class="console-empty">مخرجات console.log والأخطاء ستظهر هنا…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel snippets-drawer">
+            <div class="panel-head">
+              <h2 class="panel-title">أكوادي المحفوظة على Supabase</h2>
+              <span class="form-hint" id="snippets-helper-text"></span>
+            </div>
+            <div class="snippets-grid" id="saved-snippets-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 4: Focus Quizzes ===== -->
+      <section id="view-quiz" class="app-view">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h1 class="section-heading">الاختبارات التفاعلية</h1>
+              <p class="section-copy">اختر المسار واختبر فهمك — يمكنك استخدام الأرقام <span class="mono">1–4</span> ومفتاح <span class="mono">Enter</span> للتنقل السريع.</p>
+            </div>
+          </div>
+
+          <div class="quiz-tracks-grid" id="quiz-track-selector"></div>
+          <div class="quiz-stage-card" id="quiz-container"></div>
+        </div>
+      </section>
+
+      <!-- ===== View 4b: Live Leaderboard ===== -->
+      <section id="view-leaderboard" class="app-view">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h1 class="section-heading">لوحة المتصدرين ونقاط الخبرة</h1>
+              <p class="section-copy" id="leaderboard-my-summary">نقاطك تتجدد تلقائياً: +20 XP لكل درس مكتمل، +50 XP لكل تحدي برمجي محلول، +100 XP لكل اختبار مجتاز.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="tag tnum">درس مكتمل = +20 XP</span>
+              <span class="tag tag-accent tnum">تحدي برمجي = +50 XP</span>
+              <span class="tag tag-success tnum">اختبار ناجح = +100 XP</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الترتيب</th>
+                    <th>الطالب</th>
+                    <th>الرتبة</th>
+                    <th>الدروس</th>
+                    <th>التحديات</th>
+                    <th>إجمالي النقاط</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 4c: Student Inbox (Admin Review Replies & Feedback) ===== -->
+      <section id="view-inbox" class="app-view">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h1 class="section-heading">صندوق الوارد (Inbox)</h1>
+              <p class="section-copy" id="inbox-unread-summary">تصلك هنا ردود وتعقيبات المشرف على إجاباتك التطبيقية والمقالية.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="inbox-mark-all-read-btn">تحديد الكل كمقروء</button>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">رسائل وردود المشرف</h2>
+              </div>
+              <div id="inbox-messages-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">حالة إجاباتي المرسلة للمراجعة</h2>
+              </div>
+              <div id="inbox-submissions-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View 5: Admin Studio CMS (Admin Role ONLY!) ===== -->
+      <section id="view-admin" class="app-view">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="tag tag-accent" style="margin-bottom:8px;">لوحة المشرف · Admin Dashboard</span>
+              <h1 class="section-heading">إدارة المسارات والمحتوى التعليمي</h1>
+              <p class="section-copy">أضف مسارات وتصنيفات جديدة (مثل Python أو SQL) وعدّل أو احذف أي درس أو سؤال اختبار — تنعكس كل التعديلات فوراً للطلاب عبر Supabase.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-app-nav="dashboard">معاينة لوحة الطالب</button>
+          </div>
+
+          <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>إجمالي المسارات / التصنيفات</span></div>
+              <div class="kpi-val tnum" id="admin-kpi-tracks">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>إجمالي الدروس المنشورة</span></div>
+              <div class="kpi-val tnum" id="admin-kpi-lessons">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>إجمالي أسئلة الاختبارات</span></div>
+              <div class="kpi-val tnum" id="admin-kpi-quizzes">0</div>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist">
+            <button type="button" class="track-tab active" data-admin-tab="tracks">المسارات</button>
+            <button type="button" class="track-tab" data-admin-tab="videos">الفيديوهات (غير محدود)</button>
+            <button type="button" class="track-tab" data-admin-tab="lessons">الدروس</button>
+            <button type="button" class="track-tab" data-admin-tab="quizzes">الأسئلة (MCQ ومقالي)</button>
+            <button type="button" class="track-tab" data-admin-tab="reviews">مراجعة إجابات الطلاب <span class="nav-count-badge hidden" id="admin-pending-reviews-badge">0</span></button>
+            <button type="button" class="track-tab" data-admin-tab="students">الطلاب والتقارير</button>
+          </div>
+
+          <!-- Admin Panel 1: Tracks CRUD -->
+          <div id="admin-panel-tracks" class="admin-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" id="admin-track-form-title">إضافة مسار / تصنيف جديد</h2>
+              </div>
+              <form id="admin-track-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-track-id">معرّف المسار (Slug بالإنجليزي)</label>
+                    <input type="text" id="adm-track-id" class="form-input mono" placeholder="python" required pattern="[a-z0-9][a-z0-9_\-]{0,31}" spellcheck="false" autocomplete="off" />
+                    <span class="form-hint">حروف إنجليزية صغيرة وأرقام فقط (مثال: python أو sql)</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-track-short">الاسم المختصر</label>
+                    <input type="text" id="adm-track-short" class="form-input" placeholder="Python" required autocomplete="off" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-track-title">عنوان المسار الكامل</label>
+                  <input type="text" id="adm-track-title" class="form-input" placeholder="أساسيات برمجة Python" required autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="adm-track-desc">وصف مختصر للمسار</label>
+                  <textarea id="adm-track-desc" class="form-input" placeholder="تعلّم أساسيات بايثون وهياكل البيانات…" required></textarea>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-track-icon">رمز الأيقونة (حرفان أو 3)</label>
+                    <input type="text" id="adm-track-icon" class="form-input mono" value="PY" maxlength="4" required autocomplete="off" />
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-track-color">اللون المميز</label>
+                    <input type="color" id="adm-track-color" class="form-input" value="#10B981" style="padding:4px; cursor:pointer;" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-track-video-file">رفع فيديو الشرح من جهازك (MP4 / WebM — حتى 50MB)</label>
+                  <div class="upload-dropzone" id="adm-video-dropzone">
+                    <input type="file" id="adm-track-video-file" class="sr-only" accept="video/mp4,video/webm,video/ogg" />
+                    <div class="upload-dropzone-icon" id="adm-video-dropzone-icon" aria-hidden="true"></div>
+                    <strong id="adm-video-file-label">اضغط لاختيار فيديو من اللابتوب أو اسحبه وأفلته هنا</strong>
+                    <span class="form-hint" id="adm-video-file-meta">يُرفع تلقائياً إلى Supabase Storage ويظهر للطلاب فوراً</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="adm-pick-video-btn">اختيار ملف فيديو</button>
+                  </div>
+                  <div class="upload-progress-wrap hidden" id="adm-video-upload-status">
+                    <span class="form-hint" id="adm-video-upload-text">جاري رفع الفيديو…</span>
+                    <div class="bar-rail"><div class="bar-fill" id="adm-video-upload-bar" style="background:var(--accent); width:35%;"></div></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-track-video">أو رابط / مسار فيديو جاهز (اختياري)</label>
+                  <input type="text" id="adm-track-video" class="form-input ltr" placeholder="assets/videos/python-lesson.mp4 أو رابط مباشر" spellcheck="false" autocomplete="off" />
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button type="submit" class="btn btn-primary" id="adm-track-submit-btn">حفظ المسار</button>
+                  <button type="button" class="btn btn-ghost hidden" id="adm-track-cancel-btn">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">المسارات الحالية في قاعدة البيانات</h2>
+              </div>
+              <div id="admin-tracks-list"></div>
+            </div>
+          </div>
+
+          <!-- Admin Panel 1b: Unlimited Videos Library Manager -->
+          <div id="admin-panel-videos" class="admin-grid hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">إضافة فيديو جديد (بدون حد أقصى)</h2>
+              </div>
+              <form id="admin-video-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-vid-track">المسار التابع له</label>
+                    <select id="adm-vid-track" class="form-input" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-vid-duration">المدة</label>
+                    <input type="text" id="adm-vid-duration" class="form-input" value="0:45" required autocomplete="off" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-vid-title">عنوان الفيديو</label>
+                  <input type="text" id="adm-vid-title" class="form-input" placeholder="مثال: شرح عملي جديد للـ Flexbox" required autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="adm-vid-desc">وصف مختصر</label>
+                  <input type="text" id="adm-vid-desc" class="form-input" placeholder="ماذا سيتعلّم الطالب من هذا الفيديو…" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="adm-vid-file">رفع ملف فيديو من اللابتوب (MP4 / WebM — حتى 50MB)</label>
+                  <div class="upload-dropzone" id="adm-lib-video-dropzone">
+                    <input type="file" id="adm-vid-file" class="sr-only" accept="video/mp4,video/webm,video/ogg" />
+                    <strong id="adm-lib-video-label">اضغط لاختيار فيديو من جهازك أو اسحبه هنا</strong>
+                    <span class="form-hint" id="adm-lib-video-meta">أو اكتب رابط/مسار فيديو بالأسفل</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="adm-lib-pick-btn">اختيار فيديو</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-vid-src">أو رابط / مسار فيديو مباشر (اختياري عند الرفع)</label>
+                  <input type="text" id="adm-vid-src" class="form-input ltr" placeholder="assets/videos/custom.mp4 أو رابط مباشر" spellcheck="false" autocomplete="off" />
+                </div>
+                <button type="submit" class="btn btn-primary" id="adm-vid-submit-btn">إضافة الفيديو إلى القائمة</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">قائمة فيديوهات المسار</h2>
+                <select id="adm-videos-filter-track" class="form-input" style="width:auto; min-height:34px; padding:4px 10px;" aria-label="فلترة الفيديوهات حسب المسار"></select>
+              </div>
+              <div id="admin-videos-list"></div>
+            </div>
+          </div>
+
+          <!-- Admin Panel 2: Lessons CRUD -->
+          <div id="admin-panel-lessons" class="admin-grid hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" id="admin-lesson-form-title">إضافة درس جديد</h2>
+              </div>
+              <form id="admin-lesson-form">
+                <input type="hidden" id="adm-lesson-edit-id" value="" />
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-lesson-track">المسار التابع له</label>
+                    <select id="adm-lesson-track" class="form-input" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-lesson-duration">المدة التقديرية</label>
+                    <input type="text" id="adm-lesson-duration" class="form-input" value="6 دقائق" required autocomplete="off" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-lesson-title">عنوان الدرس</label>
+                  <input type="text" id="adm-lesson-title" class="form-input" placeholder="مثال: المتغيرات والحلقات في بايثون" required autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="adm-lesson-summary">ملخص الشرح</label>
+                  <textarea id="adm-lesson-summary" class="form-input" placeholder="اشرح فكرة الدرس بوضوح…" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="adm-lesson-points">النقاط الرئيسية (كل نقطة في سطر منفصل)</label>
+                  <textarea id="adm-lesson-points" class="form-input" placeholder="النقطة الأولى&#10;النقطة الثانية&#10;النقطة الثالثة" required></textarea>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-lesson-code-title">اسم ملف المثال</label>
+                    <input type="text" id="adm-lesson-code-title" class="form-input mono" value="example.py" required spellcheck="false" autocomplete="off" />
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-lesson-order">ترتيب الدرس</label>
+                    <input type="number" id="adm-lesson-order" class="form-input tnum" value="1" min="1" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-lesson-code">مثال الكود</label>
+                  <textarea id="adm-lesson-code" class="form-input mono" placeholder="print('Hello CodeArish!')" spellcheck="false" required></textarea>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button type="submit" class="btn btn-primary" id="adm-lesson-submit-btn">حفظ الدرس</button>
+                  <button type="button" class="btn btn-ghost hidden" id="adm-lesson-cancel-btn">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">الدروس المسجلة</h2>
+                <select id="adm-lessons-filter-track" class="form-input" style="width:auto; min-height:34px; padding:4px 10px;" aria-label="فلترة الدروس حسب المسار"></select>
+              </div>
+              <div id="admin-lessons-list"></div>
+            </div>
+          </div>
+
+          <!-- Admin Panel 3: Quiz Questions CRUD -->
+          <div id="admin-panel-quizzes" class="admin-grid hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" id="admin-quiz-form-title">إضافة سؤال اختبار جديد</h2>
+              </div>
+              <form id="admin-quiz-form">
+                <input type="hidden" id="adm-quiz-edit-id" value="" />
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="adm-quiz-track">المسار التابع له</label>
+                    <select id="adm-quiz-track" class="form-input" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-quiz-type">نوع السؤال</label>
+                    <select id="adm-quiz-type" class="form-input" required>
+                      <option value="mcq">اختيار من متعدد — تصحيح تلقائي (MCQ)</option>
+                      <option value="written">سؤال مفتوح / مقالي — مراجعة المشرف والرد في Inbox</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-quiz-question">نص السؤال</label>
+                  <input type="text" id="adm-quiz-question" class="form-input" placeholder="اكتب السؤال هنا (بدون حد لعدد الأسئلة)…" required autocomplete="off" />
+                </div>
+                <div id="adm-quiz-mcq-fields">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="adm-quiz-opt0">الخيار 1</label>
+                      <input type="text" id="adm-quiz-opt0" class="form-input" required autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-quiz-opt1">الخيار 2</label>
+                      <input type="text" id="adm-quiz-opt1" class="form-input" required autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="adm-quiz-opt2">الخيار 3</label>
+                      <input type="text" id="adm-quiz-opt2" class="form-input" required autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-quiz-opt3">الخيار 4</label>
+                      <input type="text" id="adm-quiz-opt3" class="form-input" required autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="adm-quiz-answer">الإجابة الصحيحة</label>
+                    <select id="adm-quiz-answer" class="form-input">
+                      <option value="0">الخيار 1</option>
+                      <option value="1">الخيار 2</option>
+                      <option value="2">الخيار 3</option>
+                      <option value="3">الخيار 4</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="adm-quiz-explanation">شرح الإجابة / معيار التصحيح</label>
+                  <input type="text" id="adm-quiz-explanation" class="form-input" placeholder="توضيح يظهر للطالب أو معيار مراجعة المشرف…" required autocomplete="off" />
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button type="submit" class="btn btn-primary" id="adm-quiz-submit-btn">حفظ السؤال</button>
+                  <button type="button" class="btn btn-ghost hidden" id="adm-quiz-cancel-btn">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">أسئلة الاختبارات الحالية</h2>
+                <select id="adm-quizzes-filter-track" class="form-input" style="width:auto; min-height:34px; padding:4px 10px;" aria-label="فلترة الأسئلة حسب المسار"></select>
+              </div>
+              <div id="admin-quizzes-list"></div>
+            </div>
+          </div>
+
+          <!-- Admin Panel 3b: Written Answer Review Queue (Replies to Student Inbox!) -->
+          <div id="admin-panel-reviews" class="hidden">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">مراجعة إجابات الطلاب المفتوحة وإرسال التعقيب</h2>
+                <select id="admin-reviews-filter" class="form-input" style="width:auto; min-height:36px;" aria-label="فلترة الإجابات">
+                  <option value="all">جميع الإجابات</option>
+                  <option value="pending">قيد المراجعة فقط</option>
+                  <option value="approved">المقبولة</option>
+                  <option value="needs_revision">تحتاج مراجعة</option>
+                </select>
+              </div>
+              <div id="admin-reviews-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+            </div>
+          </div>
+
+          <!-- Admin Panel 4: Students Performance Analytics & CSV Export -->
+          <div id="admin-panel-students" class="hidden">
+            <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr); margin-bottom:18px;">
+              <div class="kpi-card">
+                <div class="kpi-label"><span>إجمالي الحسابات المسجلة</span></div>
+                <div class="kpi-val tnum" id="adm-stat-users">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>إجمالي التحديات المحلولة</span></div>
+                <div class="kpi-val tnum" id="adm-stat-challenges">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>مجموع نقاط الخبرة (XP)</span></div>
+                <div class="kpi-val tnum" id="adm-stat-xp" style="color:var(--accent);">0 XP</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">تقرير أداء الطلاب المسجلين</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="search" id="admin-students-search" class="form-input" style="width:220px; min-height:36px;" placeholder="بحث بالاسم أو الإيميل…" aria-label="بحث في تقارير الطلاب" />
+                  <button type="button" class="btn btn-primary btn-sm" id="admin-export-csv-btn">تصدير تقرير CSV</button>
+                </div>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>الاسم</th>
+                      <th>البريد الإلكتروني</th>
+                      <th>الصلاحية</th>
+                      <th>المسار</th>
+                      <th>الدروس</th>
+                      <th>التحديات</th>
+                      <th>متوسط الاختبار</th>
+                      <th>النقاط</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-students-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong translate="no">أكاديمية كود عريش (CodeArish)</strong> · نظام إدارة التعلّم التفاعلي</div>
+        <div>كلية الحاسبات والمعلومات — جامعة العريش</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       MODALS (Auth with Student/Admin Role, Confirm Success, Profile, Diploma)
+       ====================================================================== -->
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="auth-modal-title">الدخول إلى أكاديمية كود عريش</h2>
+        <button type="button" class="btn-icon" data-close-modal="auth-modal" aria-label="إغلاق النافذة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="segmented-control" id="auth-mode-tabs">
+        <button type="button" class="segment-btn active" id="tab-login-btn" data-auth-tab="login">تسجيل الدخول</button>
+        <button type="button" class="segment-btn" id="tab-signup-btn" data-auth-tab="signup">إنشاء حساب جديد</button>
+      </div>
+
+      <div id="auth-alert" class="form-alert hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input type="email" id="login-email" name="email" class="form-input ltr" placeholder="student@arish.edu.eg" required autocomplete="email" spellcheck="false" />
+        </div>
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">كلمة المرور</label>
+            <button type="button" class="text-link-btn" id="open-forgot-btn">نسيت كلمة المرور؟</button>
+          </div>
+          <div class="password-field">
+            <input type="password" id="login-password" name="password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="current-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="login-password" aria-label="إظهار كلمة المرور">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="login-submit-btn">دخول إلى لوحتي</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" class="hidden">
+        <p class="auth-subtext">
+          أدخل البريد الإلكتروني المسجّل لحسابك، وسنرسل لك فوراً رابطاً آمناً لإعادة تعيين كلمة المرور والعودة إلى لوحتك.
+        </p>
+        <div class="form-group">
+          <label for="forgot-email">البريد الإلكتروني المسجّل</label>
+          <input type="email" id="forgot-email" name="email" class="form-input ltr" placeholder="student@arish.edu.eg" required autocomplete="email" spellcheck="false" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="forgot-submit-btn">إرسال رابط إعادة التعيين</button>
+        <button type="button" class="btn btn-ghost" style="width:100%; margin-top:8px;" id="forgot-back-login-btn">العودة إلى تسجيل الدخول</button>
+      </form>
+
+      <!-- Forgot Password Sent Confirmation Panel -->
+      <div id="forgot-sent-panel" class="hidden" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; padding:12px 0;">
+        <div class="diploma-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem; font-weight:700;">تم إرسال رابط استعادة كلمة المرور</h3>
+        <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.7;">
+          أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني:
+          <br />
+          <strong class="mono" id="forgot-sent-email" style="color:var(--accent);"></strong>
+        </p>
+        <p style="font-size:0.84rem; color:var(--ink-muted);">
+          افتح الرسالة واضغط على زر <strong>«إعادة تعيين كلمة المرور الآن»</strong> لتختار كلمة مرور جديدة مباشرة داخل المنصة.
+        </p>
+        <div style="display:flex; gap:10px; width:100%; margin-top:6px;">
+          <button type="button" class="btn btn-secondary" style="flex:1;" id="resend-forgot-btn">إعادة إرسال الرابط</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="forgot-sent-back-btn">تسجيل الدخول</button>
+        </div>
+      </div>
+
+      <!-- Sign Up Form (Student or Admin!) -->
+      <form id="signup-form" class="hidden">
+        <div class="form-group">
+          <label>نوع الحساب</label>
+          <div class="segmented-control" style="margin-bottom:0;">
+            <button type="button" class="segment-btn active" id="role-student-btn" data-signup-role="student">حساب طالب</button>
+            <button type="button" class="segment-btn" id="role-admin-btn" data-signup-role="admin">حساب مشرف (Admin)</button>
+          </div>
+          <input type="hidden" id="signup-role" value="student" />
+        </div>
+
+        <div class="form-group hidden" id="admin-code-group">
+          <label for="signup-admin-code">كود تفعيل المشرف (Admin Code)</label>
+          <input type="text" id="signup-admin-code" class="form-input mono" placeholder="ARISH2026" spellcheck="false" autocomplete="off" />
+          <span class="form-hint">أدخل كود هيئة التدريس/المشرف المعتمد لفتح لوحة إدارة المحتوى.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-name">الاسم الكامل</label>
+          <input type="text" id="signup-name" name="name" class="form-input" placeholder="مثال: زياد محمد" required minlength="2" autocomplete="name" />
+        </div>
+
+        <div class="form-group" id="signup-track-group">
+          <label for="signup-track">المسار الدراسي الذي تريد البدء به</label>
+          <select id="signup-track" class="form-input" required>
+            <option value="html">أساسيات HTML5</option>
+            <option value="css">تصميم وتنسيق CSS3</option>
+            <option value="js">برمجة وتفاعل JavaScript</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-university">الكلية / الجامعة</label>
+          <input type="text" id="signup-university" class="form-input" value="كلية الحاسبات والمعلومات - جامعة العريش" required autocomplete="organization" />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">البريد الإلكتروني</label>
+          <input type="email" id="signup-email" name="email" class="form-input ltr" placeholder="student@arish.edu.eg" required autocomplete="email" spellcheck="false" />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">كلمة المرور (6 أحرف على الأقل)</label>
+          <div class="password-field">
+            <input type="password" id="signup-password" name="password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="signup-password" aria-label="إظهار كلمة المرور">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pw-strength hidden" id="signup-pw-strength" data-level="weak">
+            <div class="pw-strength-bars"><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span></div>
+            <span class="pw-strength-label">ضعيفة</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password-confirm">تأكيد كلمة المرور</label>
+          <div class="password-field">
+            <input type="password" id="signup-password-confirm" name="password_confirm" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="signup-password-confirm" aria-label="إظهار تأكيد كلمة المرور">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%" id="signup-submit-btn">إنشاء الحساب وإرسال رابط التفعيل</button>
+      </form>
+
+      <!-- Pending Email Confirmation Panel -->
+      <div id="auth-pending-panel" class="hidden" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; padding:12px 0;">
+        <div class="diploma-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <h3 style="font-size:1.15rem; font-weight:700;">تفقد بريدك الإلكتروني لتفعيل الحساب</h3>
+        <p style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.7;">
+          أرسلنا رسالة تفعيل رسمية من <strong translate="no">أكاديمية كود عريش</strong> إلى:
+          <br />
+          <strong class="mono" id="pending-confirm-email" style="color:var(--accent);"></strong>
+        </p>
+        <p style="font-size:0.84rem; color:var(--ink-muted);">
+          اضغط على زر <strong>«تأكيد وتفعيل حسابي الآن»</strong> داخل الرسالة ليتم نقلك تلقائياً إلى لوحتك ومسارك.
+        </p>
+        <div style="display:flex; gap:10px; width:100%; margin-top:6px;">
+          <button type="button" class="btn btn-secondary" style="flex:1;" id="resend-confirm-btn">إعادة إرسال الرسالة</button>
+          <button type="button" class="btn btn-primary" style="flex:1;" id="back-to-login-btn">تسجيل الدخول</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Email Confirmed Success Modal (?confirmed=true) -->
+  <div class="modal-backdrop hidden" id="confirm-success-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-success-title">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:14px; padding:10px 0;">
+        <div class="diploma-crest" style="border-color:var(--success); color:var(--success);" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h2 class="modal-title" id="confirm-success-title">تم تأكيد وتفعيل حسابك بنجاح</h2>
+        <p style="color:var(--ink-secondary); font-size:0.94rem; line-height:1.7;" id="confirm-success-desc">
+          مرحباً بك في أكاديمية كود عريش! تم عمل الـ Confirm بنجاح، وحسابك ومسارك التعليمي جاهزان الآن.
+        </p>
+        <button type="button" class="btn btn-primary" style="width:100%; margin-top:6px;" id="confirm-enter-dashboard-btn">الدخول إلى لوحتي ومساري الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Set New Password Modal (Supabase PASSWORD_RECOVERY / ?reset=true) -->
+  <div class="modal-backdrop hidden" id="reset-password-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h2 class="modal-title" id="reset-modal-title">تعيين كلمة مرور جديدة</h2>
+          <span class="tag tag-accent">استعادة آمنة</span>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="reset-password-modal" aria-label="إغلاق النافذة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="auth-subtext">
+        تم التحقق من رابط الاستعادة بنجاح. أدخل كلمة المرور الجديدة لحسابك ثم احفظها للدخول فوراً.
+      </p>
+
+      <div id="reset-alert" class="form-alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="reset-password-form">
+        <div class="form-group">
+          <label for="reset-new-password">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
+          <div class="password-field">
+            <input type="password" id="reset-new-password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="reset-new-password" aria-label="إظهار كلمة المرور الجديدة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pw-strength hidden" id="reset-pw-strength" data-level="weak">
+            <div class="pw-strength-bars"><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span></div>
+            <span class="pw-strength-label">ضعيفة</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reset-confirm-password">تأكيد كلمة المرور الجديدة</label>
+          <div class="password-field">
+            <input type="password" id="reset-confirm-password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="reset-confirm-password" aria-label="إظهار تأكيد كلمة المرور الجديدة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%" id="reset-submit-btn">حفظ كلمة المرور الجديدة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h2 class="modal-title" id="profile-modal-title">ملفي الشخصي</h2>
+          <span class="tag tag-accent" id="profile-role-pill">طالب</span>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="profile-modal" aria-label="إغلاق النافذة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="segmented-control" id="profile-mode-tabs">
+        <button type="button" class="segment-btn active" id="profile-tab-info-btn" data-profile-tab="info">البيانات الشخصية</button>
+        <button type="button" class="segment-btn" id="profile-tab-security-btn" data-profile-tab="security">الأمان وكلمة المرور</button>
+      </div>
+
+      <div id="profile-alert" class="form-alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="profile-form">
+        <div class="form-group">
+          <label for="profile-email-display">البريد الإلكتروني</label>
+          <input type="text" id="profile-email-display" class="form-input ltr" disabled />
+        </div>
+        <div class="form-group">
+          <label for="profile-name-input">الاسم الكامل (يظهر على الشهادة)</label>
+          <input type="text" id="profile-name-input" class="form-input" required minlength="2" />
+        </div>
+        <div class="form-group">
+          <label for="profile-track-input">المسار الدراسي المفضّل</label>
+          <select id="profile-track-input" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="profile-university-input">الكلية / الجامعة</label>
+          <input type="text" id="profile-university-input" class="form-input" required />
+        </div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button type="submit" class="btn btn-primary" style="flex:1" id="profile-save-btn">حفظ التغييرات</button>
+          <button type="button" class="btn btn-danger" id="logout-btn">تسجيل الخروج</button>
+        </div>
+      </form>
+
+      <!-- Security / Change Password Form -->
+      <form id="profile-security-form" class="hidden">
+        <div class="form-group">
+          <label for="change-new-password">كلمة المرور الجديدة (6 أحرف على الأقل)</label>
+          <div class="password-field">
+            <input type="password" id="change-new-password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="change-new-password" aria-label="إظهار كلمة المرور الجديدة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pw-strength hidden" id="change-pw-strength" data-level="weak">
+            <div class="pw-strength-bars"><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span><span class="pw-strength-bar"></span></div>
+            <span class="pw-strength-label">ضعيفة</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="change-confirm-password">تأكيد كلمة المرور الجديدة</label>
+          <div class="password-field">
+            <input type="password" id="change-confirm-password" class="form-input ltr" placeholder="••••••••" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="password-toggle-btn" data-toggle-password="change-confirm-password" aria-label="إظهار تأكيد كلمة المرور">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%" id="change-password-btn">تحديث كلمة المرور</button>
+
+        <hr class="security-divider" />
+
+        <p class="form-hint" style="margin-bottom:10px; line-height:1.6;">
+          هل تفضل إعادة التعيين عبر رسالة بريد إلكتروني؟ يمكنك إرسال رابط آمن مباشرة إلى بريدك المسجّل:
+        </p>
+        <button type="button" class="btn btn-secondary" style="width:100%" id="profile-send-reset-email-btn">إرسال رابط إعادة تعيين لبريدي الإلكتروني</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Official Diploma Certificate Modal -->
+  <div class="modal-backdrop hidden" id="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cert-modal-title">شهادة إتمام المسار</h2>
+        <button type="button" class="btn-icon" data-close-modal="certificate-modal" aria-label="إغلاق النافذة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="diploma-frame" id="certificate-print-area">
+        <div class="diploma-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+        </div>
+        <span class="tag tag-accent">كلية الحاسبات والمعلومات · جامعة العريش</span>
+        <h3 style="font-size:1.4rem; font-weight:700;">شهادة إتمام وتفوّق رسمية</h3>
+        <p style="color:var(--ink-secondary); font-size:0.94rem;">تشهد أكاديمية كود عريش (<span class="mono" translate="no">CodeArish</span>) بأن الطالب/ـة:</p>
+        <div class="diploma-name" id="cert-student-name">طالب كود عريش</div>
+        <p style="color:var(--ink-secondary); font-size:0.95rem;" id="cert-track-text">قد أتمّ بنجاح اختبار المسار</p>
+        <div class="tag tag-success tnum" id="cert-score-badge" style="font-size:0.95rem; padding:6px 16px;">النتيجة: 100%</div>
+        <p style="font-size:0.8rem; color:var(--ink-muted); margin-top:8px;" id="cert-date-text"></p>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:18px;">
+        <button type="button" class="btn btn-primary" id="cert-print-btn">طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="certificate-modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/vendor/supabase.min.js"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/icons.js?v=5"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/cms.js?v=5"></script>
+  <script src="js/challenges.js?v=5"></script>
+  <script src="js/community.js?v=5"></script>
+  <script src="js/inbox.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/lessons.js?v=7"></script>
+  <script src="js/playground.js?v=5"></script>
+  <script src="js/quiz.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
